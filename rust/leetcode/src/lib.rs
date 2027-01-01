@@ -5,6 +5,13 @@ pub mod prelude {
     pub use std::cell::RefCell;
     pub use std::rc::Rc;
 
+    pub trait VersionControl {
+        fn isBadVersion(&self, _aa: i32) -> bool {
+            false
+        }
+    }
+    impl<T> VersionControl for T {}
+
     #[derive(Debug, PartialEq, Eq)]
     pub struct TreeNode {
         pub val: i32,
